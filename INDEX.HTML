@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALPHA - Business Report</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #f8f9fb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #000000;
+      --positive: #22c55e;
+      --negative: #ef4444;
+      --grid: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .dashboard {
+      width: 950px;
+      max-width: 96%;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 35px 40px;
+      transition: 0.3s;
+    }
+
+    .dashboard:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .chart-area {
+      position: relative;
+      height: 300px;
+      width: 100%;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: space-between;
+    }
+
+    .box {
+      flex: 1;
+      min-width: 250px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: 0.2s;
+    }
+
+    .box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .value {
+      font-weight: 700;
+      font-size: 22px;
+      margin-top: 5px;
+    }
+
+    .positive {
+      color: var(--positive);
+    }
+
+    .negative {
+      color: var(--negative);
+    }
+
+    .final {
+      margin-top: 28px;
+      background: linear-gradient(90deg, #22c55e18, #22c55e06);
+      border-left: 4px solid var(--positive);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .final .amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--positive);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <header>
+      <div>
+        <div class="logo">ALPHA</div>
+        <div class="sub">Business Report — Saif Wael - Hany Adel</div>
+      </div>
+      <div class="sub" id="date"></div>
+    </header>
+
+    <div class="chart-area">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- grid -->
+        <g stroke="#e5e7eb" stroke-width="1">
+          <line x1="50" y1="250" x2="750" y2="250"></line>
+          <line x1="50" y1="50" x2="50" y2="250"></line>
+          <line x1="50" y1="150" x2="750" y2="150" stroke-dasharray="4 4"></line>
+        </g>
+
+        <!-- area under curve -->
+        <defs>
+          <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.3" />
+            <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <path d="M50,220 C200,190 350,240 500,130 C650,60 700,90 750,70 L750,250 L50,250 Z"
+          fill="url(#fillGrad)">
+        </path>
+
+        <!-- main profit curve -->
+        <path id="curve" d="M50,220 C200,190 350,240 500,130 C650,60 700,90 750,70"
+          stroke="#22c55e"
+          stroke-width="3"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-dasharray="1000"
+          stroke-dashoffset="1000">
+          <animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2s" fill="freeze"/>
+        </path>
+
+        <!-- arrow -->
+        <polygon id="arrow" points="0,0 10,-20 20,0"
+          fill="#22c55e"
+          transform="translate(740,70)">
+          <animateTransform attributeName="transform" type="translate"
+            values="740,70;740,60;740,70" dur="1.4s" repeatCount="indefinite"/>
+        </polygon>
+
+        <!-- axis labels -->
+        <text x="20" y="50" fill="#6b7280" font-size="12">Profit (EGP)</text>
+        <text x="740" y="270" fill="#6b7280" font-size="12">Time →</text>
+      </svg>
+    </div>
+
+    <div class="stats">
+      <div class="box">
+        <div class="label">Sales Change</div>
+        <div class="value negative" id="sales">-12,450 EGP</div>
+      </div>
+      <div class="box">
+        <div class="label">Unexpected Expenses</div>
+        <div class="value negative" id="expenses">-8,900 EGP</div>
+      </div>
+      <div class="box">
+        <div class="label">Core Revenue</div>
+        <div class="value" id="revenue">58,720 EGP</div>
+      </div>
+      <div class="box">
+        <div class="label">Active Clients</div>
+        <div class="value" id="clients">1,248</div>
+      </div>
+      <div class="box">
+        <div class="label">Avg Order Value</div>
+        <div class="value" id="avgOrder">842 EGP</div>
+      </div>
+      <div class="box">
+        <div class="label">Monthly Growth</div>
+        <div class="value positive" id="growth">+14.2%</div>
+      </div>
+    </div>
+
+    <div class="final">
+      <div>
+        <div class="label">Approximate Profit</div>
+        <div class="amount" id="profit">--</div>
+      </div>
+      <div class="label" id="status">Performance: Stable</div>
+    </div>
+
+    <footer>© 2025 ALPHA Analytics | Designed for Hany Adel</footer>
+  </div>
+
+  <script>
+    // date
+    const d = new Date();
+    document.getElementById("date").textContent = d.toLocaleDateString("en-GB");
+
+    // animate profit
+    function animateNumber(id, to, duration = 1000, suffix = " EGP") {
+      const el = document.getElementById(id);
+      let start = 0;
+      const step = to / (duration / 16);
+      function update() {
+        start += step;
+        if (start >= to) start = to;
+        el.textContent = Math.round(start).toLocaleString() + suffix;
+        if (start < to) requestAnimationFrame(update);
+      }
+      update();
+    }
+
+    const profitVal = 248000 + Math.round(Math.random() * 800 - 400);
+    animateNumber("profit", profitVal, 1500);
+
+    // set status
+    const status = document.getElementById("status");
+    status.textContent = profitVal > 247500 ? "Performance: Excellent" : "Performance: Improving";
+  </script>
+</body>
+</html>
